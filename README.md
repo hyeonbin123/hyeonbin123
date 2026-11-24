@@ -6,7 +6,7 @@
 
 | 프로젝트 | 무엇을 만들었나 | 대표 결과(자세한 조건은 아래 항목과 각 저장소에) |
 |---|---|---|
-| **[korean-voice-ai](https://github.com/hyeonbin123/korean-voice-ai)** (대표) | 한국어 콜센터 음성 AI. 통화 한 건이 지나가는 네 단계에 해당하는 다섯 구성 요소로 이뤄진 프로젝트 | Whisper LoRA 파인튜닝으로 Zeroth test CER 4.48% → 1.96%(낭독 음성, 처음 듣는 화자가 학습에서 본 문장을 읽는 조건. 다른 도메인 FLEURS는 5.21% → 6.94%로 나빠짐). 상담 에이전트의 모델만 바꿔 시험용 40과제 성공률 18.1% → 55.6%(과제가 요구하지 않은 쓰기 호출도 6 → 13건으로 늘어남) |
+| **[korean-voice-ai](https://github.com/hyeonbin123/korean-voice-ai)** (대표) | 한국어 콜센터 음성 AI. 통화 한 건이 지나가는 네 단계를 단계마다 모델이나 서비스로 만든 프로젝트 | Whisper LoRA 파인튜닝으로 Zeroth test CER 4.48% → 1.96%(낭독 음성, 처음 듣는 화자가 학습에서 본 문장을 읽는 조건. 다른 도메인 FLEURS는 5.21% → 6.94%로 나빠짐). 상담 에이전트의 모델만 바꿔 시험용 40과제 성공률 18.1% → 55.6%(과제가 요구하지 않은 쓰기 호출도 6 → 13건으로 늘어남) |
 | **[ride-insight](https://github.com/hyeonbin123/ride-insight)** | 사이클링 파워 데이터로 훈련 지표를 계산하고 FTP를 추정하는 웹 서비스(Kotlin, Spring Boot, React) | 직접 구현한 지표를 GoldenCheetah 값과 대조: 봉인 세트의 1초 기록 라이딩 31,150개에서 NP 99.61%가 1 W 안, TSS 99.97%(GoldenCheetah가 실제로 쓴 임계값으로 다시 계산, 정수·부재 TSS 제외)가 0.5 안에서 일치 |
 | **[rag-doc-qa](https://github.com/hyeonbin123/rag-doc-qa)** | FastAPI 공식 문서에 질문하면 출처가 붙은 답을 주는 RAG API(FastAPI, pgvector) | 한국어 임베딩 교체로 검색 MRR 0.867 → 0.909(아껴 둔 한국어 테스트 40문항) |
 | **[bike-demand](https://github.com/hyeonbin123/bike-demand)** | 따릉이 대여소별 시간당 대여 수 예측과 부족 대여소 지도(Airflow, dbt, LightGBM) | 대여이력 1억 4천만 건 집계, 서비스 모델 validation MAE 0.927(test는 다시 재지 않음) |
@@ -14,7 +14,7 @@
 
 #### 대표 프로젝트
 
-**[korean-voice-ai](https://github.com/hyeonbin123/korean-voice-ai)**: 한국어 콜센터 음성 AI. 통화 한 건이 지나가는 네 단계에 해당하는 다섯 구성 요소로 이뤄진 프로젝트로, 수치는 측정 규칙을 먼저 커밋한 뒤 잼
+**[korean-voice-ai](https://github.com/hyeonbin123/korean-voice-ai)**: 한국어 콜센터 음성 AI. 통화 한 건이 지나가는 네 단계를 단계마다 모델이나 서비스로 만들고, 측정 규칙을 먼저 커밋한 뒤 잼
 
 통화 한 건의 흐름: 음성 인식(whisper-ko-ft, stt-scratch) → 실시간 음성 계층(voice-translator) → 상담 에이전트(support-agent) → 상담 후처리(call-summary). 통화 대본을 상담 에이전트와 후처리 오프라인 앱에 차례로 넣어 리포트까지 잇는 배선 시연(모델 없음, 품질 수치 아님)도 둠
 
